@@ -1,0 +1,20 @@
+{
+  "name": "backupguard-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test:core && npm run test:desktop",
+    "test:core": "vitest run tests/core/core.spec.ts",
+    "test:desktop": "npm --workspace apps/desktop run test",
+    "dev:desktop": "npm --workspace apps/desktop run dev",
+    "build:core": "npm --workspace packages/core run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
